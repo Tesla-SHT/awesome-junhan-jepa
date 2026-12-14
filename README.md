@@ -1,6 +1,6 @@
 <div align="center">
 
-# Awesome Junhan JEPA
+# Awesome Solved JEPA
 
 [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-2-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-3-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
@@ -174,15 +174,15 @@ December 2026 · Beijing time · [X topic][topic]
 
 ## Contributing
 
-Have a community experiment, resource, tracker or official release update related to [Sun’s announcement][sun]? Send a pull request or share the source in [Issues](https://github.com/Tesla-SHT/awesome-junhan-jepa/issues). **Negative results are welcome.**
+Have a community experiment, resource, tracker or official release update related to [Sun’s announcement][sun]? Send a pull request or share the source in [Issues](https://github.com/Tesla-SHT/awesome-solved-jepa/issues). **Negative results are welcome.**
 
 **How to contribute via pull request**
 
-1. **Fork** this repository and create a branch. Check [open pull requests](https://github.com/Tesla-SHT/awesome-junhan-jepa/pulls) for duplicates.
+1. **Fork** this repository and create a branch. Check [open pull requests](https://github.com/Tesla-SHT/awesome-solved-jepa/pulls) for duplicates.
 2. **Edit** `README.md` and `README.zh-CN.md` using the [contribution guide](CONTRIBUTING.md). Credit the authors, use their description and pin original media to a commit.
-3. **[Open a pull request](https://github.com/Tesla-SHT/awesome-junhan-jepa/compare)** against `main`. Link the source and explain how it relates to the announcement.
+3. **[Open a pull request](https://github.com/Tesla-SHT/awesome-solved-jepa/compare)** against `main`. Link the source and explain how it relates to the announcement.
 
-<p align="center"><b><a href="#awesome-junhan-jepa">Back to top ↑</a> · <a href="https://github.com/Tesla-SHT/awesome-junhan-jepa/compare">Open a PR</a></b></p>
+<p align="center"><b><a href="#awesome-solved-jepa">Back to top ↑</a> · <a href="https://github.com/Tesla-SHT/awesome-solved-jepa/compare">Open a PR</a></b></p>
 
 [sun]: https://x.com/DavidSunok47/status/2132123317746499813
 [solved]: https://github.com/vanwayplus/open_solved_jepa

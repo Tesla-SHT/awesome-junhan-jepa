@@ -1,6 +1,6 @@
 <div align="center">
 
-# Awesome Junhan JEPA
+# Awesome Solved JEPA
 
 [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-2-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-3-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
 
@@ -174,15 +174,15 @@
 
 ## 参与贡献
 
-欢迎提交与[孙俊涵原帖][sun]相关的社区实验、资料、追踪工具或官方发布进展。可以直接提交 PR，也可以在 [Issues](https://github.com/Tesla-SHT/awesome-junhan-jepa/issues) 中分享来源。**实验未达预期也欢迎投稿。**
+欢迎提交与[孙俊涵原帖][sun]相关的社区实验、资料、追踪工具或官方发布进展。可以直接提交 PR，也可以在 [Issues](https://github.com/Tesla-SHT/awesome-solved-jepa/issues) 中分享来源。**实验未达预期也欢迎投稿。**
 
 **如何提交 Pull Request**
 
-1. **Fork 本仓库**并新建分支。先查看[已有 PR](https://github.com/Tesla-SHT/awesome-junhan-jepa/pulls)，避免重复提交。
+1. **Fork 本仓库**并新建分支。先查看[已有 PR](https://github.com/Tesla-SHT/awesome-solved-jepa/pulls)，避免重复提交。
 2. **同步编辑** `README.md` 和 `README.zh-CN.md`。参照[贡献指南](CONTRIBUTING.md)，注明作者，沿用或忠实翻译原项目简介，原图和演示链接请固定到具体提交。
-3. **[提交 PR](https://github.com/Tesla-SHT/awesome-junhan-jepa/compare)** 到 `main` 分支，附上原始来源，说明它与这次声明的关系。
+3. **[提交 PR](https://github.com/Tesla-SHT/awesome-solved-jepa/compare)** 到 `main` 分支，附上原始来源，说明它与这次声明的关系。
 
-<p align="center"><b><a href="#awesome-junhan-jepa">返回顶部 ↑</a> · <a href="https://github.com/Tesla-SHT/awesome-junhan-jepa/compare">提交 PR</a></b></p>
+<p align="center"><b><a href="#awesome-solved-jepa">返回顶部 ↑</a> · <a href="https://github.com/Tesla-SHT/awesome-solved-jepa/compare">提交 PR</a></b></p>
 
 [sun]: https://x.com/DavidSunok47/status/2132123317746499813
 [solved]: https://github.com/vanwayplus/open_solved_jepa
