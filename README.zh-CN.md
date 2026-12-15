@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-2-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-3-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-5-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-4-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
 
 **孙俊涵 JEPA 声明相关的社区项目与资料。**
 
@@ -36,13 +36,17 @@
 ## 目录
 
 - [原始声明](#原始声明)
-- [社区项目（2）](#社区项目)
+- [社区项目（5）](#社区项目)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · 语言指令与机器人操作
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · 多模态互学
-- [社区资源与工具（3）](#社区资源与工具)
+  - 🍽️ [jepa-audit](#audit) · 餐盘反向移动测试
+  - 🦾 [open-solved-jepa-repro](#repro) · MuJoCo 复现实验
+  - 🧩 [split-jepa-world-models](#split-jepa) · 多模态技能识别
+- [社区资源与工具（4）](#社区资源与工具)
   - 🧭 [JEPA Radar](#jepa-radar) · 交互式指南
   - 📚 [solved-jepa](#solved-jepa) · 事件归档
   - 🔔 [jepa-watch](#jepa-watch) · 发布提醒
+  - 📝 [junhan_sun_jepa](#junhan-sun-jepa) · 证据梳理
 - [讨论时间线](#讨论时间线)
 - [参与贡献](#参与贡献)
 
@@ -57,11 +61,11 @@
 孙俊涵是浙江大学博士生。他的[导师][advisors]是浙江大学[章国锋教授][guofeng]和清华大学智能产业研究院（AIR）[赵昊助理教授][hao-zhao]。
 
 > [!IMPORTANT]
-> **截至 2026 年 12 月 15 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下两个项目均为社区独立实验，目前尚无可验证的复现。
+> **截至 2026 年 12 月 15 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
 
 ## 社区项目
 
-以下简介、结果和图表均来自各项目的 README。点击图片可查看原图。
+以下简介、结果和图表均来自各项目的 README 或复现报告。点击图片可查看原图。
 
 <a name="open_solved_jepa"></a>
 
@@ -74,7 +78,8 @@
 > 使用 PyTorch 和 3D MuJoCo，独立复现并压力测试 **JEPA 动作世界模型中基于切丛的语言对齐方法**，执行时无需搜索。实验覆盖全部 **40 项 LIBERO 三维操作任务**（Spatial、Object、Goal、LIBERO-10，共 360 次闭环评测），另有**三相机双臂交接红色方块与杂物干扰测试**。
 
 - **语言对齐**　项目基于 SADL 和 INTACT-JEPA，使用冻结的 SigLIP 文本向量，让语言指令与视觉状态的变化量（Δz）对齐。
-- **LIBERO**　作者报告的闭环成功率分别为 Platonic INTACT **51.7%**、静态对齐 **17.5%**、提供未来视觉子目标的对照组 **38.3%**。在长程任务 LIBERO-10 上，Platonic INTACT 的成功率为 **16.7%**。
+- **LIBERO**　作者报告的闭环成功率分别为 Platonic INTACT (V0) **51.7%**、静态对齐 **17.5%**、提供未来视觉子目标的对照组 **38.3%**。在长程任务 LIBERO-10 上，Platonic INTACT 的成功率为 **16.7%**。
+- **[V1 对比][v1]**　每项任务使用 20 条示范，在 40 项 LIBERO 任务上各版本分别进行 120 次闭环试验。作者报告 V1 同步模式成功 **48/120** 次（**40.0%**），[双速率模式][dual]成功 **53/120** 次（**44.2%**），均低于 V0 的 **62/120** 次（**51.7%**）。
 - **[抽屉调速演示][gif]**　作者报告，最快时的平均速度是最慢时的 **4.39 倍**。[试验记录][trials]显示，只有最快的一次在第 122 步打开了抽屉，另外两次均在第 340 步超时。
 
 <p align="center">
@@ -127,6 +132,48 @@
 
 </details>
 
+<br>
+
+<a name="audit"></a>
+
+### ⭐ jepa-audit [![GitHub stars](https://img.shields.io/github/stars/leehomyc/jepa-audit.svg?style=social)](https://github.com/leehomyc/jepa-audit)
+
+**作者 leehomyc** · [仓库][audit] · [README][audit-readme] · [测试代码][audit-source]
+
+> 用一个简单的物体运动测试检验 JEPA 复现实验。
+
+作者在仿真中训练了 [open_solved_jepa][solved]。在 **10 组**起点相同的配对试验中，指令从“推”改为“拉”后，夹爪回移至少 2 厘米的有 **10/10** 次，餐盘为 **0/10** 次。门槛降至 1 厘米后，餐盘有 **3/10** 次达标。
+
+![配对试验中左侧夹爪继续推，右侧夹爪后退，餐盘留在原处][audit-image]
+
+<br>
+
+<a name="repro"></a>
+
+### ⭐ open-solved-jepa-repro [![GitHub stars](https://img.shields.io/github/stars/chenlongsong0725/open-solved-jepa-repro.svg?style=social)](https://github.com/chenlongsong0725/open-solved-jepa-repro)
+
+**作者 chenlongsong0725** · [仓库][repro] · [复现报告][repro-report] · [交互演示][repro-source]
+
+> 集群单卡 H100（worker-0 GPU 1）从零训练 2200 步 + 纯离线缓存 + 3D MuJoCo 闭环实时渲染
+
+作者复现了 [open_solved_jepa][solved]，报告从相同画面出发、仅改变指令的三项任务均成功（**3/3**）。在另一次包含 180 对反义词的离线测试中，动作反转率总体为 **66.1%**，“打开”和“关闭”这一组为 **0%**。
+
+![训练曲线、各组反义词的动作反转率和不同指令下的抽屉速度][repro-image]
+
+<br>
+
+<a name="split-jepa"></a>
+
+### ⭐ split-jepa-world-models [![GitHub stars](https://img.shields.io/github/stars/atveit/split-jepa-world-models.svg?style=social)](https://github.com/atveit/split-jepa-world-models)
+
+**作者 atveit** · [仓库][split-jepa] · [README][split-jepa-readme] · [CALVIN 结果][split-jepa-source]
+
+> 涵盖视觉、机器人、神经游戏、文本和代码的 Split-JEPA 世界模型
+
+作者提到孙俊涵 12 月的预告及此前的 SADL 和 INTACT 工作。在 CALVIN（ABC → D，900 条轨迹）上，作者报告纯视觉训练、打乱文本和图文配对训练的准确率分别为 **35.0%**、**40.0%** 和 **54.2%**。测试仅凭视觉识别 34 类技能，未衡量任务完成率。
+
+![CALVIN 技能识别与跨模态检索结果][split-jepa-image]
+
 ## 社区资源与工具
 
 <a name="jepa-radar"></a>
@@ -159,6 +206,16 @@
 **作者 hcpdf** · [仓库][watch] · [部署指南][watch-readme] · [工作流][watch-workflow]
 
 通过 GitHub Actions 跟踪孙俊涵的公开发布动态。发现 GitHub 新仓库或新推送、Hugging Face 新模型或数据集，或 arXiv 上有他署名的新论文时，通过钉钉机器人发送通知。
+
+<a name="junhan-sun-jepa"></a>
+
+### junhan_sun_jepa [![GitHub stars](https://img.shields.io/github/stars/ThePeeps191/junhan_sun_jepa.svg?style=social)](https://github.com/ThePeeps191/junhan_sun_jepa)
+
+**作者 ThePeeps191** · [仓库][junhan-sun-jepa] · [README][junhan-sun-jepa-readme] · [页面源码][junhan-sun-jepa-source]
+
+> 用一页梳理孙俊涵 2026 年 12 月声称“彻底解决”JEPA 一事，涵盖原话、流出的材料、非官方代码展示的结果和尚缺的证据。
+
+作者将转述的聊天内容标为未经核实。
 
 ## 讨论时间线
 
@@ -224,3 +281,20 @@
 [watch]: https://github.com/hcpdf/jepa-watch
 [watch-readme]: https://github.com/hcpdf/jepa-watch/blob/8182c214237d3318ae27410de8a797e5cb721590/README.md
 [watch-workflow]: https://github.com/hcpdf/jepa-watch/blob/8182c214237d3318ae27410de8a797e5cb721590/.github/workflows/jepa-watch.yml
+[v1]: https://github.com/vanwayplus/open_solved_jepa/blob/3f4dbce6fc7209f7fca75a9f1de1b8c7edd332ec/README.md?plain=1#L70-L81
+[dual]: https://github.com/vanwayplus/open_solved_jepa/blob/3f4dbce6fc7209f7fca75a9f1de1b8c7edd332ec/benchmarks/04_latency_optimization/v1_dualrate_libero_closedloop.json
+[audit]: https://github.com/leehomyc/jepa-audit
+[audit-readme]: https://github.com/leehomyc/jepa-audit/blob/98c4d2e05c4bc7fdc588e9a061d3380fb891be39/README.md
+[audit-source]: https://github.com/leehomyc/jepa-audit/blob/98c4d2e05c4bc7fdc588e9a061d3380fb891be39/experiments/plate_test.py
+[audit-image]: https://raw.githubusercontent.com/leehomyc/jepa-audit/98c4d2e05c4bc7fdc588e9a061d3380fb891be39/assets/plate-test.gif
+[repro]: https://github.com/chenlongsong0725/open-solved-jepa-repro
+[repro-report]: https://github.com/chenlongsong0725/open-solved-jepa-repro/blob/da5b47b46ecc8974b89712d941644845735ac1e8/index.html
+[repro-source]: https://chenlongsong0725.github.io/open-solved-jepa-repro/
+[repro-image]: https://raw.githubusercontent.com/chenlongsong0725/open-solved-jepa-repro/da5b47b46ecc8974b89712d941644845735ac1e8/assets/repro_metrics_summary.png
+[split-jepa]: https://github.com/atveit/split-jepa-world-models
+[split-jepa-readme]: https://github.com/atveit/split-jepa-world-models/blob/7bf4d5cbc4bcba62315b97418e522e707ec1da20/README.md
+[split-jepa-source]: https://github.com/atveit/split-jepa-world-models/blob/7bf4d5cbc4bcba62315b97418e522e707ec1da20/artifacts/claim2_v2/claim2_v2_report.json
+[split-jepa-image]: https://raw.githubusercontent.com/atveit/split-jepa-world-models/7bf4d5cbc4bcba62315b97418e522e707ec1da20/artifacts/claim2_v2/fig_claim2_v1_vs_v2.png
+[junhan-sun-jepa]: https://github.com/ThePeeps191/junhan_sun_jepa
+[junhan-sun-jepa-readme]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/README.md
+[junhan-sun-jepa-source]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/index.html

@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-2-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-3-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-5-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-4-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 **Community projects and resources inspired by Junhan Sun’s JEPA announcement.**
 
@@ -36,13 +36,17 @@ English · [简体中文](README.zh-CN.md)
 ## Contents
 
 - [Original announcement](#original-announcement)
-- [Community projects (2)](#community-projects)
+- [Community projects (5)](#community-projects)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · Language-guided manipulation
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · Multimodal learning
-- [Community resources and trackers (3)](#community-resources-and-trackers)
+  - 🍽️ [jepa-audit](#audit) · Plate reversal test
+  - 🦾 [open-solved-jepa-repro](#repro) · MuJoCo replication
+  - 🧩 [split-jepa-world-models](#split-jepa) · Multimodal skill recognition
+- [Community resources and trackers (4)](#community-resources-and-trackers)
   - 🧭 [JEPA Radar](#jepa-radar) · Interactive guide
   - 📚 [solved-jepa](#solved-jepa) · Event archive
   - 🔔 [jepa-watch](#jepa-watch) · Release alerts
+  - 📝 [junhan_sun_jepa](#junhan-sun-jepa) · Evidence summary
 - [Discussion on X](#discussion-on-x)
 - [Contributing](#contributing)
 
@@ -57,11 +61,11 @@ English · [简体中文](README.zh-CN.md)
 Sun is a PhD student at Zhejiang University. His [research advisors][advisors] are [Prof. Guofeng Zhang][guofeng] at Zhejiang University and [Asst. Prof. Hao Zhao][hao-zhao] at Tsinghua University’s Institute for AI Industry Research (AIR).
 
 > [!IMPORTANT]
-> **December 15, 2026** · We found no official paper, code or weights released for this announcement. Sun did not define “solved” in the post. Both projects below are independent experiments. Neither is a verified reproduction of Sun’s work.
+> **December 15, 2026** · We found no official paper, code or weights released for this announcement. Sun did not define “solved” in the post. The projects below are independent experiments. None is a verified reproduction of Sun’s work.
 
 ## Community projects
 
-Each entry draws on the project’s own README and links to the authors’ original media.
+The descriptions and results below come from the authors’ READMEs and reports.
 
 <a name="open_solved_jepa"></a>
 
@@ -74,7 +78,8 @@ Each entry draws on the project’s own README and links to the authors’ origi
 > An independent, zero-search PyTorch & 3D MuJoCo reproduction and stress-test audit of **Tangent-Bundle Language Grounding for JEPA Action World Models** across all **40 `LIBERO` 3D manipulation tasks** (`LIBERO-Spatial`, `LIBERO-Object`, `LIBERO-Goal`, `LIBERO-10`, 360 live closed-loop rollouts) plus a **3-camera Bimanual Red-Block Handoff & Clutter Stress Test**.
 
 - **Language grounding.** The project builds on SADL and INTACT-JEPA. It aligns language with the change in visual state (Δz) using frozen SigLIP text embeddings.
-- **LIBERO.** The project reports **51.7%** closed-loop success for Platonic INTACT, **17.5%** for static alignment and **38.3%** for the visual-goal oracle with future frames. Platonic INTACT reached **16.7%** on the long-horizon LIBERO-10 suite.
+- **LIBERO.** The project reports **51.7%** closed-loop success for Platonic INTACT (V0), **17.5%** for static alignment and **38.3%** for the visual-goal oracle with future frames. Platonic INTACT reached **16.7%** on the long-horizon LIBERO-10 suite.
+- **[V1 comparison][v1].** With 20 demonstrations per task and 120 closed-loop trials per variant across 40 LIBERO tasks, the author reports **48/120** successes (**40.0%**) for synchronous V1 and **53/120** (**44.2%**) for [dual-rate V1][dual]. Both fell short of V0 at **62/120** (**51.7%**).
 - **[Drawer demo][gif].** The README reports a **4.39×** speed ratio between the fastest and slowest runs. In the [trial log][trials], only the fastest run opened the drawer, at step 122. The other two timed out at 340.
 
 <p align="center">
@@ -127,6 +132,48 @@ Each entry draws on the project’s own README and links to the authors’ origi
 
 </details>
 
+<br>
+
+<a name="audit"></a>
+
+### ⭐ jepa-audit [![GitHub stars](https://img.shields.io/github/stars/leehomyc/jepa-audit.svg?style=social)](https://github.com/leehomyc/jepa-audit)
+
+**By leehomyc** · [Repository][audit] · [README][audit-readme] · [Plate test][audit-source]
+
+> A JEPA replication with a simple object-level test.
+
+The authors trained [open_solved_jepa][solved] in simulation. In **10 paired rollouts** from matching starts, switching from “push” to “pull” moved the gripper back at least 2 cm in **10/10** trials and the plate in **0/10**. At a 1 cm threshold, **3/10** plates qualified.
+
+![Matched trials with continued pushing on the left and a retreating gripper on the right][audit-image]
+
+<br>
+
+<a name="repro"></a>
+
+### ⭐ open-solved-jepa-repro [![GitHub stars](https://img.shields.io/github/stars/chenlongsong0725/open-solved-jepa-repro.svg?style=social)](https://github.com/chenlongsong0725/open-solved-jepa-repro)
+
+**By chenlongsong0725** · [Repository][repro] · [Report (Chinese)][repro-report] · [Interactive demos (Chinese)][repro-source]
+
+> Trained from scratch for 2,200 steps on a single H100 in a cluster, with offline caching and real-time 3D MuJoCo rendering in closed loop.
+
+The author reran [open_solved_jepa][solved] and reports success on **3/3** tasks starting from identical images with different instructions. In a separate offline test of 180 antonym pairs, the action reversal rate was **66.1%** overall and **0%** for “open” versus “close”.
+
+![Training curves, action reversal by antonym pair and drawer speed by prompt][repro-image]
+
+<br>
+
+<a name="split-jepa"></a>
+
+### ⭐ split-jepa-world-models [![GitHub stars](https://img.shields.io/github/stars/atveit/split-jepa-world-models.svg?style=social)](https://github.com/atveit/split-jepa-world-models)
+
+**By atveit** · [Repository][split-jepa] · [README][split-jepa-readme] · [CALVIN results][split-jepa-source]
+
+> Split-JEPA World Models across Vision, Robotics, Neural Games, Text, and Code
+
+The author cites Sun’s December teaser and earlier SADL and INTACT work. On CALVIN (ABC → D, 900 episodes), the author reports **35.0%** accuracy for vision-only training, **40.0%** with shuffled text and **54.2%** with paired text. The test identifies 34 skills from vision alone and does not measure task completion.
+
+![CALVIN skill recognition and cross-modal retrieval results][split-jepa-image]
+
 ## Community resources and trackers
 
 <a name="jepa-radar"></a>
@@ -159,6 +206,16 @@ A community archive of the December 13 announcement and the discussion that foll
 **By hcpdf** · [Repository][watch] · [Setup guide][watch-readme] · [Workflow][watch-workflow]
 
 A GitHub Actions workflow that tracks Junhan Sun’s public releases. It sends DingTalk notifications for new GitHub repositories or pushes, new Hugging Face models or datasets, and new arXiv papers listing Sun as an author.
+
+<a name="junhan-sun-jepa"></a>
+
+### junhan_sun_jepa [![GitHub stars](https://img.shields.io/github/stars/ThePeeps191/junhan_sun_jepa.svg?style=social)](https://github.com/ThePeeps191/junhan_sun_jepa)
+
+**By ThePeeps191** · [Repository][junhan-sun-jepa] · [README][junhan-sun-jepa-readme] · [Page source][junhan-sun-jepa-source]
+
+> A one-page summary of Junhan Sun's December 2026 claim to have "completely solved" JEPA: what he said, what leaked, what the unofficial code shows, and what is still missing.
+
+The author marks paraphrased chat messages as unverified.
 
 ## Discussion on X
 
@@ -224,3 +281,20 @@ Have a community experiment, resource, tracker or official release update relate
 [watch]: https://github.com/hcpdf/jepa-watch
 [watch-readme]: https://github.com/hcpdf/jepa-watch/blob/8182c214237d3318ae27410de8a797e5cb721590/README.md
 [watch-workflow]: https://github.com/hcpdf/jepa-watch/blob/8182c214237d3318ae27410de8a797e5cb721590/.github/workflows/jepa-watch.yml
+[v1]: https://github.com/vanwayplus/open_solved_jepa/blob/3f4dbce6fc7209f7fca75a9f1de1b8c7edd332ec/README.md?plain=1#L70-L81
+[dual]: https://github.com/vanwayplus/open_solved_jepa/blob/3f4dbce6fc7209f7fca75a9f1de1b8c7edd332ec/benchmarks/04_latency_optimization/v1_dualrate_libero_closedloop.json
+[audit]: https://github.com/leehomyc/jepa-audit
+[audit-readme]: https://github.com/leehomyc/jepa-audit/blob/98c4d2e05c4bc7fdc588e9a061d3380fb891be39/README.md
+[audit-source]: https://github.com/leehomyc/jepa-audit/blob/98c4d2e05c4bc7fdc588e9a061d3380fb891be39/experiments/plate_test.py
+[audit-image]: https://raw.githubusercontent.com/leehomyc/jepa-audit/98c4d2e05c4bc7fdc588e9a061d3380fb891be39/assets/plate-test.gif
+[repro]: https://github.com/chenlongsong0725/open-solved-jepa-repro
+[repro-report]: https://github.com/chenlongsong0725/open-solved-jepa-repro/blob/da5b47b46ecc8974b89712d941644845735ac1e8/index.html
+[repro-source]: https://chenlongsong0725.github.io/open-solved-jepa-repro/
+[repro-image]: https://raw.githubusercontent.com/chenlongsong0725/open-solved-jepa-repro/da5b47b46ecc8974b89712d941644845735ac1e8/assets/repro_metrics_summary.png
+[split-jepa]: https://github.com/atveit/split-jepa-world-models
+[split-jepa-readme]: https://github.com/atveit/split-jepa-world-models/blob/7bf4d5cbc4bcba62315b97418e522e707ec1da20/README.md
+[split-jepa-source]: https://github.com/atveit/split-jepa-world-models/blob/7bf4d5cbc4bcba62315b97418e522e707ec1da20/artifacts/claim2_v2/claim2_v2_report.json
+[split-jepa-image]: https://raw.githubusercontent.com/atveit/split-jepa-world-models/7bf4d5cbc4bcba62315b97418e522e707ec1da20/artifacts/claim2_v2/fig_claim2_v1_vs_v2.png
+[junhan-sun-jepa]: https://github.com/ThePeeps191/junhan_sun_jepa
+[junhan-sun-jepa-readme]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/README.md
+[junhan-sun-jepa-source]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/index.html
