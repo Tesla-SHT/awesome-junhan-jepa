@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-5-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-4-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-12-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-6-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
 
 **孙俊涵 JEPA 声明相关的社区项目与资料。**
 
@@ -36,17 +36,26 @@
 ## 目录
 
 - [原始声明](#原始声明)
-- [社区项目（5）](#社区项目)
+- [社区项目（12）](#社区项目)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · 语言指令与机器人操作
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · 多模态互学
   - 🍽️ [jepa-audit](#audit) · 餐盘反向移动测试
   - 🦾 [open-solved-jepa-repro](#repro) · MuJoCo 复现实验
   - 🧩 [split-jepa-world-models](#split-jepa) · 多模态技能识别
-- [社区资源与工具（4）](#社区资源与工具)
+  - 🔬 [jepa-flow-robotwin](#jepa-flow-robotwin) · RoboTwin 双臂压力测试
+  - 🔬 [solved-jepa-robotics](#solved-jepa-robotics) · 六种仿真器的视觉控制
+  - 🔬 [Sun-JEPA Reappear](#sun-jepa-reappear) · 公开权重复核
+  - 🔬 [jepa-independent-verification](#jepa-independent-verification) · SADL 权重与稳健性复核
+  - 🔬 [jepa-p-sadl](#jepa-p-sadl) · 切空间原型
+  - 🦾 [JEPA-Robot](#jepa-robot) · LIBERO 复现与融合消融
+  - 🦾 [Omni-JEPA](#omni-jepa) · 桌面动作反转与控制
+- [社区资源与工具（6）](#社区资源与工具)
   - 🧭 [JEPA Radar](#jepa-radar) · 交互式指南
   - 📚 [solved-jepa](#solved-jepa) · 事件归档
   - 🔔 [jepa-watch](#jepa-watch) · 发布提醒
   - 📝 [junhan_sun_jepa](#junhan-sun-jepa) · 证据梳理
+  - 📚 [Has JEPA been solved?](#has-jepa-been-solved) · 可视化指南
+  - 🧭 [JEPA Solved Tracker](#jepa-solved-tracker) · 发布状态面板
 - [讨论时间线](#讨论时间线)
 - [参与贡献](#参与贡献)
 
@@ -61,7 +70,9 @@
 孙俊涵是浙江大学博士生。他的[导师][advisors]是浙江大学[章国锋教授][guofeng]和清华大学智能产业研究院（AIR）[赵昊助理教授][hao-zhao]。
 
 > [!IMPORTANT]
-> **截至 2026 年 12 月 15 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
+> **截至 2026 年 12 月 18 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
+>
+> 已查阅[孙俊涵的 GitHub][sun-github]、[ZJU3DV][lab-github]、[arXiv][sun-arxiv] 和[孙俊涵的 Hugging Face 账号][sun-weights]。[12 月的 SADL 提交][sadl-dec-update]更新的是此前发布的 SADL。
 
 ## 社区项目
 
@@ -78,8 +89,9 @@
 > 使用 PyTorch 和 3D MuJoCo，独立复现并压力测试 **JEPA 动作世界模型中基于切丛的语言对齐方法**，执行时无需搜索。实验覆盖全部 **40 项 LIBERO 三维操作任务**（Spatial、Object、Goal、LIBERO-10，共 360 次闭环评测），另有**三相机双臂交接红色方块与杂物干扰测试**。
 
 - **语言对齐**　项目基于 SADL 和 INTACT-JEPA，使用冻结的 SigLIP 文本向量，让语言指令与视觉状态的变化量（Δz）对齐。
-- **LIBERO**　作者报告的闭环成功率分别为 Platonic INTACT (V0) **51.7%**、静态对齐 **17.5%**、提供未来视觉子目标的对照组 **38.3%**。在长程任务 LIBERO-10 上，Platonic INTACT 的成功率为 **16.7%**。
+- **早期 LIBERO 基准**　作者报告的闭环成功率分别为 Platonic INTACT (V0) **51.7%**、静态对齐 **17.5%**、提供未来视觉子目标的对照组 **38.3%**。在长程任务 LIBERO-10 上，Platonic INTACT 的成功率为 **16.7%**。
 - **[V1 对比][v1]**　每项任务使用 20 条示范，在 40 项 LIBERO 任务上各版本分别进行 120 次闭环试验。作者报告 V1 同步模式成功 **48/120** 次（**40.0%**），[双速率模式][dual]成功 **53/120** 次（**44.2%**），均低于 V0 的 **62/120** 次（**51.7%**）。
+- **[中心化 Δz 更新][centered-readme]**　每项任务使用 20 段示范、每种方案进行 120 次试验，无模板 V0 在 [LIBERO-40][centered-libero] 和 LIBERO-10 上分别达到 **46.7%** 和 **23.3%**。在另一组 [800 次 MuJoCo 试验][centered-reversal]中，4 组对齐的反义指令须双向均成功才计分；双线性头得分 **75.0%**，静态对齐为 **26.6%**，仅用单向训练数据时为 **0.0%**。[动作反转原始 GIF][centered-gif]。
 - **[抽屉调速演示][gif]**　作者报告，最快时的平均速度是最慢时的 **4.39 倍**。[试验记录][trials]显示，只有最快的一次在第 122 步打开了抽屉，另外两次均在第 340 步超时。
 
 <p align="center">
@@ -174,6 +186,99 @@
 
 ![CALVIN 技能识别与跨模态检索结果][split-jepa-image]
 
+<br>
+
+<a name="jepa-flow-robotwin"></a>
+
+### ⭐ jepa-flow-robotwin [![GitHub stars][jepa-flow-robotwin-stars]][jepa-flow-robotwin]
+
+**作者 sudomarcma** · [仓库][jepa-flow-robotwin] · [README][jepa-flow-robotwin-readme] · [基准结果][jepa-flow-robotwin-results] · [压力测试记录][jepa-flow-robotwin-stress]
+
+> JEPA-Flow-50：在 RoboTwin 2.0 上独立检验“解决 JEPA”声明的双臂实验
+
+受 [open_solved_jepa][solved] 启发，作者使用冻结的 Meta V-JEPA 2 特征训练流匹配策略。在 SAPIEN 中选取 RoboTwin 2.0 的 10 项任务，Easy 和 Hard 分别成功 **48/100** 和 **6/100** 次，训练未使用像素增广。在配对压力测试中，两次中途切换到“往回拉”的指令均未使动作反转；相同场景下的两条分支指令均使机械臂伸向红色方块。
+
+![指令切换为往回拉后，机械臂仍继续放杯子][jepa-flow-robotwin-image]
+
+<br>
+
+<a name="solved-jepa-robotics"></a>
+
+### ⭐ solved-jepa-robotics [![GitHub stars][solved-jepa-robotics-stars]][solved-jepa-robotics]
+
+**作者 primorLee** · [仓库][solved-jepa-robotics] · [README][solved-jepa-robotics-readme] · [基准表][solved-jepa-robotics-results] · [策略代码][solved-jepa-robotics-policy]
+
+> 一个 787 万参数的端到端 CNN 用于 6 种物理仿真器
+
+作者注明表征训练思路来自 [open_solved_jepa][solved]。在 6 种仿真器的 92 项任务上，双帧 RGB 策略的闭环成功率为：基线 CNN **42.0%**，加入 JEPA 损失的行为克隆 **66.5%**，进一步采用 DAgger 后 **82.5%**，其中 ManiSkill3 为 **60.0%**。最高分包含 DAgger 训练，策略使用任务专属条件，未评估开放语言指令。
+
+![六种物理仿真器中的机器人控制示例][solved-jepa-robotics-image]
+
+<br>
+
+<a name="sun-jepa-reappear"></a>
+
+### ⭐ Sun-JEPA Reappear [![GitHub stars][sun-jepa-reappear-stars]][sun-jepa-reappear]
+
+**作者 Spirtxiaoqi7** · [仓库][sun-jepa-reappear] · [README][sun-jepa-reappear-readme] · [结果 CSV][sun-jepa-reappear-results] · [实验方法][sun-jepa-reappear-methods]
+
+> 所以我先把他之前公开的东西拿来试了一遍。
+
+作者用已公开权重和单独的重训实验复核 12 月 13 日声明的背景。在 4 项仿真任务中，按严格成功标准、每 5 步刷新目标，正确目标组成功 **3,249/3,600** 次，错误目标组仍达到原目标 **717/3,600** 次。在训练数据更多的 TwoRoom 重训设置下，加入 SADL 后成功次数从 **296/300** 降至 **292/300**。这些结果对应更早的公开工作。
+
+<br>
+
+<a name="jepa-independent-verification"></a>
+
+### ⭐ jepa-independent-verification [![GitHub stars][jepa-independent-verification-stars]][jepa-independent-verification]
+
+**作者 hallo-me** · [仓库][jepa-independent-verification] · [README][jepa-independent-verification-readme] · [逐局结果][jepa-independent-verification-results] · [来源审查][jepa-independent-verification-audit]
+
+> JEPA 世界模型独立复核 | SADL × INTACT Direct
+
+来源审查将 12 月声明与更早的公开发布逐项核对。作者用 11 月公开的 SADL 权重和自编评估适配器，在 Reacher、PushT、Cube 和 TwoRoom 上报告成功 **3,412/3,600** 次，不同权重复用了相同起点。在另一组动作历史置零的 TwoRoom 配对测试中，原图成功 **60/60** 次，亮度减半和中央遮挡分别降至 **20/60** 和 **20/60**。
+
+<br>
+
+<a name="jepa-p-sadl"></a>
+
+### ⭐ jepa-p-sadl [![GitHub stars][jepa-p-sadl-stars]][jepa-p-sadl]
+
+**作者 stepupgaming** · [仓库][jepa-p-sadl] · [README][jepa-p-sadl-readme] · [布料实验结果][jepa-p-sadl-results] · [对齐代码][jepa-p-sadl-alignment]
+
+> 独立的 Prototype JEPA-P + SADL 世界模型与毫秒级 System-2 规划实验。
+
+该原型的切空间语言对齐模块参考了 [open_solved_jepa][solved]。在另一项含 128 个留出目标的短时域布料仿真测试中，采用联合训练的模型时，INTACT Direct 和 CEM-64 的平均顶点误差分别为 **9.78 厘米** 和 **7.06 厘米**。该实验评估的是形状目标控制。
+
+<br>
+
+<a name="jepa-robot"></a>
+
+### ⭐ JEPA-Robot [![GitHub stars][jepa-robot-stars]][jepa-robot]
+
+**作者 WPR001** · [仓库][jepa-robot] · [README][jepa-robot-readme] · [LIBERO 报告][jepa-robot-libero] · [RoboDojo 记录][jepa-robot-robodojo]
+
+> 免搜索具身 JEPA 世界模型（开源发布）
+
+作者复现 [open_solved_jepa][solved] 的切丛策略，并使用相同的 1,800 条训练示范测试学习式融合版本。在 LIBERO-40 上，每种模型进行 2,000 次 MuJoCo 闭环试验，切丛策略首轮成功率为 **53.30%**，融合版本为 **64.00%**。融合版本在 LIBERO-10 上为 **27.6%**，离线反义词反转率为 **0.00%**。另一个扩大规模的融合模型迁移至 RoboDojo 后，两项任务均为 **0/50**。
+
+![切丛与融合模型在各 LIBERO 套件的闭环成功率][jepa-robot-image]
+
+<br>
+
+<a name="omni-jepa"></a>
+
+### ⭐ Omni-JEPA [![GitHub stars][omni-jepa-stars]][omni-jepa]
+
+**作者 172412593** · [仓库][omni-jepa] · [README][omni-jepa-readme] · [基准报告][omni-jepa-benchmarks]
+
+> 支持相对锚点反转、近似平移等变性和分层执行的防坍塌切丛世界模型
+
+作者基于 SADL 和 [open_solved_jepa][solved] 测试二维桌面连续控制。在共享默认起始位置的 96 次方块反向操作中，停止规则从绝对状态改为相对锚点后，成功次数从 **2/96** 增至 **72/96**。向前推红色方块仍仅成功 **4/24** 次。报告还记录了另一组组合任务用单个种子重训时出现的性能波动。
+
+![桌面动作反转、空间泛化和组合控制的逐任务结果][omni-jepa-image]
+
+
 ## 社区资源与工具
 
 <a name="jepa-radar"></a>
@@ -216,6 +321,27 @@
 > 用一页梳理孙俊涵 2026 年 12 月声称“彻底解决”JEPA 一事，涵盖原话、流出的材料、非官方代码展示的结果和尚缺的证据。
 
 作者将转述的聊天内容标为未经核实。
+
+<a name="has-jepa-been-solved"></a>
+
+### Has JEPA been solved? [![GitHub stars][has-jepa-been-solved-stars]][has-jepa-been-solved]
+
+**作者 alexisdpc** · [仓库][has-jepa-been-solved] · [README][has-jepa-been-solved-readme] · [技术笔记源码][has-jepa-been-solved-notes] · [在线指南][has-jepa-been-solved-site]
+
+> 用可视化方式介绍孙俊涵 12 月的声明及此前的研究。
+
+Alexis Plascencia 以玻璃杯掉落的动画讲解潜空间预测和表征坍塌，配套技术笔记推导公式并链接到原始论文。
+
+<a name="jepa-solved-tracker"></a>
+
+### JEPA Solved Tracker
+
+**作者 JEPA Solved Tracker** · [网站][jepa-solved-tracker]
+
+> 状态面板、时间线和来源，并标注最近核查时间。
+
+独立站点，分别追踪论文、代码、权重和独立复现进展，并链接到孙俊涵原帖、此前的 SADL 和 INTACT 工作，以及 [open_solved_jepa][solved]。
+
 
 ## 讨论时间线
 
@@ -298,3 +424,56 @@
 [junhan-sun-jepa]: https://github.com/ThePeeps191/junhan_sun_jepa
 [junhan-sun-jepa-readme]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/README.md
 [junhan-sun-jepa-source]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/index.html
+[jepa-flow-robotwin]: https://github.com/sudomarcma/jepa-flow-robotwin
+[jepa-flow-robotwin-stars]: https://img.shields.io/github/stars/sudomarcma/jepa-flow-robotwin.svg?style=social
+[jepa-flow-robotwin-readme]: https://github.com/sudomarcma/jepa-flow-robotwin/blob/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/README.md
+[jepa-flow-robotwin-results]: https://github.com/sudomarcma/jepa-flow-robotwin/blob/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/benchmarks/leaderboard.json
+[jepa-flow-robotwin-stress]: https://github.com/sudomarcma/jepa-flow-robotwin/blob/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/benchmarks/02_zero_shot_stress_tests/stress_metrics.json
+[jepa-flow-robotwin-image]: https://raw.githubusercontent.com/sudomarcma/jepa-flow-robotwin/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/assets/stress2_counterfactual_place_empty_cup.gif
+[solved-jepa-robotics]: https://github.com/primorLee/solved-jepa-robotics
+[solved-jepa-robotics-stars]: https://img.shields.io/github/stars/primorLee/solved-jepa-robotics.svg?style=social
+[solved-jepa-robotics-readme]: https://github.com/primorLee/solved-jepa-robotics/blob/30bd27373eab9c6d3617642316d3daea8bcd7ede/README.md
+[solved-jepa-robotics-results]: https://github.com/primorLee/solved-jepa-robotics/blob/30bd27373eab9c6d3617642316d3daea8bcd7ede/results/benchmarks.md
+[solved-jepa-robotics-policy]: https://github.com/primorLee/solved-jepa-robotics/blob/30bd27373eab9c6d3617642316d3daea8bcd7ede/solved_jepa/unified_cnn_jepa.py
+[solved-jepa-robotics-image]: https://raw.githubusercontent.com/primorLee/solved-jepa-robotics/30bd27373eab9c6d3617642316d3daea8bcd7ede/assets/teaser.jpg
+[sun-jepa-reappear]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear
+[sun-jepa-reappear-stars]: https://img.shields.io/github/stars/Spirtxiaoqi7/Sun-JEPA-Reappear.svg?style=social
+[sun-jepa-reappear-readme]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear/blob/4a5eace056c10ece9661bb9c00be86fdd5d5b7a5/README.md
+[sun-jepa-reappear-results]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear/blob/4a5eace056c10ece9661bb9c00be86fdd5d5b7a5/docs/summary.csv
+[sun-jepa-reappear-methods]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear/blob/4a5eace056c10ece9661bb9c00be86fdd5d5b7a5/docs/methods.md
+[jepa-independent-verification]: https://github.com/hallo-me/jepa-independent-verification
+[jepa-independent-verification-stars]: https://img.shields.io/github/stars/hallo-me/jepa-independent-verification.svg?style=social
+[jepa-independent-verification-readme]: https://github.com/hallo-me/jepa-independent-verification/blob/52ae96e7101238f5210aa7ddf68191a390a4723f/README.md
+[jepa-independent-verification-results]: https://github.com/hallo-me/jepa-independent-verification/blob/52ae96e7101238f5210aa7ddf68191a390a4723f/results/episodes.csv
+[jepa-independent-verification-audit]: https://github.com/hallo-me/jepa-independent-verification/blob/52ae96e7101238f5210aa7ddf68191a390a4723f/source_audit.md
+[jepa-p-sadl]: https://github.com/stepupgaming/jepa-p-sadl
+[jepa-p-sadl-stars]: https://img.shields.io/github/stars/stepupgaming/jepa-p-sadl.svg?style=social
+[jepa-p-sadl-readme]: https://github.com/stepupgaming/jepa-p-sadl/blob/3c221ef8e785cd76998ddb0fe9f7fbbdf238e461/README.md
+[jepa-p-sadl-results]: https://github.com/stepupgaming/jepa-p-sadl/blob/3c221ef8e785cd76998ddb0fe9f7fbbdf238e461/results_intact_cloth.json
+[jepa-p-sadl-alignment]: https://github.com/stepupgaming/jepa-p-sadl/blob/3c221ef8e785cd76998ddb0fe9f7fbbdf238e461/jepa_core/platonic_intact.py
+[has-jepa-been-solved]: https://github.com/alexisdpc/jepa
+[has-jepa-been-solved-stars]: https://img.shields.io/github/stars/alexisdpc/jepa.svg?style=social
+[has-jepa-been-solved-readme]: https://github.com/alexisdpc/jepa/blob/03b448aa04ea6dc670c68c9f77f6c0f128b8efed/README.md
+[has-jepa-been-solved-notes]: https://github.com/alexisdpc/jepa/blob/03b448aa04ea6dc670c68c9f77f6c0f128b8efed/technical.html
+[has-jepa-been-solved-site]: https://alexisdpc.github.io/jepa/
+[jepa-solved-tracker]: https://jepasolved.com/
+[sun-github]: https://github.com/DavidSunok
+[lab-github]: https://github.com/zju3dv
+[sun-arxiv]: https://arxiv.org/search/?query=Junhan+Sun&searchtype=author&order=-announced_date_first
+[sun-weights]: https://huggingface.co/DavidSunok
+[sadl-dec-update]: https://github.com/zju3dv/SADL/commit/dc19e23622091251d84ce31cf69b6f8c9e5c493c
+[centered-libero]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/01_libero_40/v0_20shot_closedloop.json
+[centered-reversal]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/02_unseen_language/bidirectional_zero_wlex_3d.json
+[centered-readme]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/README.md
+[centered-gif]: https://raw.githubusercontent.com/vanwayplus/open_solved_jepa/83d3af6bd679f65f5573591074dbd1e550533523/assets/07_emergent_reversal_zero_wlex.gif
+[jepa-robot]: https://github.com/WPR001/jepa_robotic_public
+[jepa-robot-stars]: https://img.shields.io/github/stars/WPR001/jepa_robotic_public.svg?style=social
+[jepa-robot-readme]: https://github.com/WPR001/jepa_robotic_public/blob/7c0277e37e157dbda5bcf1358e89f182b188ea37/README.md
+[jepa-robot-libero]: https://github.com/WPR001/jepa_robotic_public/blob/7c0277e37e157dbda5bcf1358e89f182b188ea37/results/libero_32gpu_dual_branch/libero_2000ep_eval_report.md
+[jepa-robot-robodojo]: https://github.com/WPR001/jepa_robotic_public/blob/7c0277e37e157dbda5bcf1358e89f182b188ea37/results/scaling_v1_vitb16_64gpu/robodojo_eval_50x2/robodojo_summary.json
+[jepa-robot-image]: https://raw.githubusercontent.com/WPR001/jepa_robotic_public/7c0277e37e157dbda5bcf1358e89f182b188ea37/results/figures/libero_32gpu_2000ep_sr.png
+[omni-jepa]: https://github.com/172412593/omni-jepa
+[omni-jepa-stars]: https://img.shields.io/github/stars/172412593/omni-jepa.svg?style=social
+[omni-jepa-readme]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/README.md
+[omni-jepa-benchmarks]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/docs/BENCHMARKS.md
+[omni-jepa-image]: https://raw.githubusercontent.com/172412593/omni-jepa/49eb4fdbb6e72186d196cee503b2b643e8346fd4/assets/fig_v3_per_task_detail.png

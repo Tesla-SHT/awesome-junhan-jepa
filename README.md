@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-5-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-4-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-12-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-6-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 **Community projects and resources inspired by Junhan Sun’s JEPA announcement.**
 
@@ -36,17 +36,26 @@ English · [简体中文](README.zh-CN.md)
 ## Contents
 
 - [Original announcement](#original-announcement)
-- [Community projects (5)](#community-projects)
+- [Community projects (12)](#community-projects)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · Language-guided manipulation
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · Multimodal learning
   - 🍽️ [jepa-audit](#audit) · Plate reversal test
   - 🦾 [open-solved-jepa-repro](#repro) · MuJoCo replication
   - 🧩 [split-jepa-world-models](#split-jepa) · Multimodal skill recognition
-- [Community resources and trackers (4)](#community-resources-and-trackers)
+  - 🔬 [jepa-flow-robotwin](#jepa-flow-robotwin) · RoboTwin bimanual stress tests
+  - 🔬 [solved-jepa-robotics](#solved-jepa-robotics) · Six-simulator visual control
+  - 🔬 [Sun-JEPA Reappear](#sun-jepa-reappear) · Public checkpoint audit
+  - 🔬 [jepa-independent-verification](#jepa-independent-verification) · SADL checkpoint and robustness audit
+  - 🔬 [jepa-p-sadl](#jepa-p-sadl) · Tangent-space prototype
+  - 🦾 [JEPA-Robot](#jepa-robot) · LIBERO replication and fusion ablation
+  - 🦾 [Omni-JEPA](#omni-jepa) · Tabletop reversal and control
+- [Community resources and trackers (6)](#community-resources-and-trackers)
   - 🧭 [JEPA Radar](#jepa-radar) · Interactive guide
   - 📚 [solved-jepa](#solved-jepa) · Event archive
   - 🔔 [jepa-watch](#jepa-watch) · Release alerts
   - 📝 [junhan_sun_jepa](#junhan-sun-jepa) · Evidence summary
+  - 📚 [Has JEPA been solved?](#has-jepa-been-solved) · Visual field guide
+  - 🧭 [JEPA Solved Tracker](#jepa-solved-tracker) · Release status board
 - [Discussion on X](#discussion-on-x)
 - [Contributing](#contributing)
 
@@ -61,7 +70,9 @@ English · [简体中文](README.zh-CN.md)
 Sun is a PhD student at Zhejiang University. His [research advisors][advisors] are [Prof. Guofeng Zhang][guofeng] at Zhejiang University and [Asst. Prof. Hao Zhao][hao-zhao] at Tsinghua University’s Institute for AI Industry Research (AIR).
 
 > [!IMPORTANT]
-> **December 15, 2026** · We found no official paper, code or weights released for this announcement. Sun did not define “solved” in the post. The projects below are independent experiments. None is a verified reproduction of Sun’s work.
+> **December 18, 2026** · We found no official paper, code or weights released for this announcement. Sun did not define “solved” in the post. The projects below are independent experiments. None is a verified reproduction of Sun’s work.
+>
+> Checked [Sun’s GitHub][sun-github], [ZJU3DV][lab-github], [arXiv][sun-arxiv] and [Sun’s Hugging Face account][sun-weights]. The [December SADL commits][sadl-dec-update] update the earlier SADL release.
 
 ## Community projects
 
@@ -78,8 +89,9 @@ The descriptions and results below come from the authors’ READMEs and reports.
 > An independent, zero-search PyTorch & 3D MuJoCo reproduction and stress-test audit of **Tangent-Bundle Language Grounding for JEPA Action World Models** across all **40 `LIBERO` 3D manipulation tasks** (`LIBERO-Spatial`, `LIBERO-Object`, `LIBERO-Goal`, `LIBERO-10`, 360 live closed-loop rollouts) plus a **3-camera Bimanual Red-Block Handoff & Clutter Stress Test**.
 
 - **Language grounding.** The project builds on SADL and INTACT-JEPA. It aligns language with the change in visual state (Δz) using frozen SigLIP text embeddings.
-- **LIBERO.** The project reports **51.7%** closed-loop success for Platonic INTACT (V0), **17.5%** for static alignment and **38.3%** for the visual-goal oracle with future frames. Platonic INTACT reached **16.7%** on the long-horizon LIBERO-10 suite.
+- **Original LIBERO benchmark.** The project reports **51.7%** closed-loop success for Platonic INTACT (V0), **17.5%** for static alignment and **38.3%** for the visual-goal oracle with future frames. Platonic INTACT reached **16.7%** on the long-horizon LIBERO-10 suite.
 - **[V1 comparison][v1].** With 20 demonstrations per task and 120 closed-loop trials per variant across 40 LIBERO tasks, the author reports **48/120** successes (**40.0%**) for synchronous V1 and **53/120** (**44.2%**) for [dual-rate V1][dual]. Both fell short of V0 at **62/120** (**51.7%**).
+- **[Centered Δz update][centered-readme].** With 20 demos per task and 120 rollouts per variant, the template-free V0 reached **46.7%** on [LIBERO-40][centered-libero] and **23.3%** on LIBERO-10. In a separate [800-rollout MuJoCo test][centered-reversal], the bilinear head scored **75.0%** on the four aligned antonym pairs by requiring success in both directions, versus **26.6%** for static alignment and **0.0%** with one-way training data. [Original reversal GIF][centered-gif].
 - **[Drawer demo][gif].** The README reports a **4.39×** speed ratio between the fastest and slowest runs. In the [trial log][trials], only the fastest run opened the drawer, at step 122. The other two timed out at 340.
 
 <p align="center">
@@ -174,6 +186,99 @@ The author cites Sun’s December teaser and earlier SADL and INTACT work. On CA
 
 ![CALVIN skill recognition and cross-modal retrieval results][split-jepa-image]
 
+<br>
+
+<a name="jepa-flow-robotwin"></a>
+
+### ⭐ jepa-flow-robotwin [![GitHub stars][jepa-flow-robotwin-stars]][jepa-flow-robotwin]
+
+**By sudomarcma** · [Repository][jepa-flow-robotwin] · [README][jepa-flow-robotwin-readme] · [Benchmark][jepa-flow-robotwin-results] · [Stress-test logs][jepa-flow-robotwin-stress]
+
+> JEPA-Flow-50: Independent Bimanual Verification of the “Solved JEPA” Claim on RoboTwin 2.0
+
+Inspired by [open_solved_jepa][solved], the author trained a flow-matching policy with frozen Meta V-JEPA 2 features. Across 10 selected RoboTwin 2.0 tasks in SAPIEN, the policy succeeded in **48/100** Easy and **6/100** Hard rollouts, with no pixel augmentation during training. In matched stress tests, neither of two mid-run “pull back” prompts reversed motion, and both prompts in the same-scene branching test reached for the red block.
+
+![The robot continues placing the cup after the prompt switches to pull back][jepa-flow-robotwin-image]
+
+<br>
+
+<a name="solved-jepa-robotics"></a>
+
+### ⭐ solved-jepa-robotics [![GitHub stars][solved-jepa-robotics-stars]][solved-jepa-robotics]
+
+**By primorLee** · [Repository][solved-jepa-robotics] · [README][solved-jepa-robotics-readme] · [Benchmark tables][solved-jepa-robotics-results] · [Policy code][solved-jepa-robotics-policy]
+
+> One 7.87M End-to-End CNN Across 6 Physics Simulators
+
+The author credits [open_solved_jepa][solved] for representation training ideas. Across 92 tasks in six simulators, the two-frame, task-conditioned RGB policy reports **42.0%** closed-loop success for the baseline CNN, **66.5%** for behavior cloning with the JEPA losses and **82.5%** after DAgger, including **60.0%** on ManiSkill3. The highest score includes DAgger training, and the policy uses task-specific conditioning. The study did not evaluate open-language prompts.
+
+![Examples of robot control across six physics simulators][solved-jepa-robotics-image]
+
+<br>
+
+<a name="sun-jepa-reappear"></a>
+
+### ⭐ Sun-JEPA Reappear [![GitHub stars][sun-jepa-reappear-stars]][sun-jepa-reappear]
+
+**By Spirtxiaoqi7** · [Repository][sun-jepa-reappear] · [README][sun-jepa-reappear-readme] · [Results CSV][sun-jepa-reappear-results] · [Methods][sun-jepa-reappear-methods]
+
+> I started by testing what his team had already released.
+
+The author revisits the December 13 claim through released checkpoints and separate retraining experiments. On four simulated tasks with a strict success criterion and a goal refreshed every five steps, the correct-goal run succeeded in **3,249/3,600** trials and the wrong-goal run met the original goal in **717/3,600**. In a larger-data TwoRoom retraining setup, adding SADL changed success from **296/300** to **292/300**. The results concern earlier public work.
+
+<br>
+
+<a name="jepa-independent-verification"></a>
+
+### ⭐ jepa-independent-verification [![GitHub stars][jepa-independent-verification-stars]][jepa-independent-verification]
+
+**By hallo-me** · [Repository][jepa-independent-verification] · [README][jepa-independent-verification-readme] · [Episode results][jepa-independent-verification-results] · [Source audit][jepa-independent-verification-audit]
+
+> Independent verification of JEPA world models | SADL × INTACT Direct
+
+The source audit checks the December announcement against earlier public releases. Using released November SADL weights and a custom evaluation adapter, the author reports **3,412/3,600** successes across Reacher, PushT, Cube and TwoRoom, with starting states reused across checkpoints. In a separate paired TwoRoom test with zero action history, success fell from **60/60** on original images to **20/60** with half brightness and **20/60** with central occlusion.
+
+<br>
+
+<a name="jepa-p-sadl"></a>
+
+### ⭐ jepa-p-sadl [![GitHub stars][jepa-p-sadl-stars]][jepa-p-sadl]
+
+**By stepupgaming** · [Repository][jepa-p-sadl] · [README][jepa-p-sadl-readme] · [Cloth results][jepa-p-sadl-results] · [Alignment code][jepa-p-sadl-alignment]
+
+> Independent Prototype JEPA-P + SADL World Model & Millisecond System-2 Planning Lab.
+
+The prototype credits [open_solved_jepa][solved] for its tangent-space language alignment module. In a separate short-horizon simulated cloth benchmark with 128 held-out goals, INTACT Direct averaged **9.78 cm** vertex error and CEM-64 averaged **7.06 cm** with the jointly trained model. These are shape-goal control results.
+
+<br>
+
+<a name="jepa-robot"></a>
+
+### ⭐ JEPA-Robot [![GitHub stars][jepa-robot-stars]][jepa-robot]
+
+**By WPR001** · [Repository][jepa-robot] · [README][jepa-robot-readme] · [LIBERO report (Chinese)][jepa-robot-libero] · [RoboDojo logs][jepa-robot-robodojo]
+
+> Search-Free Embodied JEPA World Models (Open-Source Release)
+
+The authors reproduce [open_solved_jepa][solved]’s tangent-bundle policy and test a learned fusion variant with the same 1,800 training demonstrations. In 2,000 MuJoCo rollouts per model on LIBERO-40, the authors report **53.30%** for the first tangent-bundle run and **64.00%** for fusion. Fusion scored **27.6%** on LIBERO-10 and **0.00%** in the offline antonym reversal probe. A separate scaled fusion model transferred to RoboDojo with **0/50** successes on each of two tasks.
+
+![Closed-loop success by LIBERO suite for the tangent-bundle and fusion models][jepa-robot-image]
+
+<br>
+
+<a name="omni-jepa"></a>
+
+### ⭐ Omni-JEPA [![GitHub stars][omni-jepa-stars]][omni-jepa]
+
+**By 172412593** · [Repository][omni-jepa] · [README][omni-jepa-readme] · [Benchmark report][omni-jepa-benchmarks]
+
+> Collapse-Free Tangent-Bundle World Models with Anchor-Relative Reversal, Approximate Translation Equivariance, and Hierarchical Execution
+
+Building on SADL and [open_solved_jepa][solved], the author tests continuous 2-D tabletop control. On 96 reverse-block trials from shared default starts, changing the stopping rule from absolute state to anchor-relative raised success from **2/96** to **72/96**. Forward pushes of the red block still succeeded in only **4/24** trials. The report also documents variance in a separate single-seed compound-task retraining experiment.
+
+![Per-task results for tabletop reversal, spatial generalization and compound control][omni-jepa-image]
+
+
 ## Community resources and trackers
 
 <a name="jepa-radar"></a>
@@ -216,6 +321,27 @@ A GitHub Actions workflow that tracks Junhan Sun’s public releases. It sends D
 > A one-page summary of Junhan Sun's December 2026 claim to have "completely solved" JEPA: what he said, what leaked, what the unofficial code shows, and what is still missing.
 
 The author marks paraphrased chat messages as unverified.
+
+<a name="has-jepa-been-solved"></a>
+
+### Has JEPA been solved? [![GitHub stars][has-jepa-been-solved-stars]][has-jepa-been-solved]
+
+**By alexisdpc** · [Repository][has-jepa-been-solved] · [README][has-jepa-been-solved-readme] · [Technical notes source][has-jepa-been-solved-notes] · [Online guide][has-jepa-been-solved-site]
+
+> A visual field guide to Junhan Sun’s December announcement and the research that preceded it.
+
+Alexis Plascencia’s guide uses an animated falling-glass example to explain latent prediction and representation collapse. The accompanying technical notes work through the equations and link to the papers.
+
+<a name="jepa-solved-tracker"></a>
+
+### JEPA Solved Tracker
+
+**By JEPA Solved Tracker** · [Website][jepa-solved-tracker]
+
+> Status board, timeline and sources, with last-checked times.
+
+An independent site that tracks paper, code, weights and independent reproduction separately. It links to Sun’s post, earlier SADL and INTACT work, and [open_solved_jepa][solved].
+
 
 ## Discussion on X
 
@@ -298,3 +424,56 @@ Have a community experiment, resource, tracker or official release update relate
 [junhan-sun-jepa]: https://github.com/ThePeeps191/junhan_sun_jepa
 [junhan-sun-jepa-readme]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/README.md
 [junhan-sun-jepa-source]: https://github.com/ThePeeps191/junhan_sun_jepa/blob/18f4bfb5b0d62040db2938ec226b2a2904358148/index.html
+[jepa-flow-robotwin]: https://github.com/sudomarcma/jepa-flow-robotwin
+[jepa-flow-robotwin-stars]: https://img.shields.io/github/stars/sudomarcma/jepa-flow-robotwin.svg?style=social
+[jepa-flow-robotwin-readme]: https://github.com/sudomarcma/jepa-flow-robotwin/blob/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/README.md
+[jepa-flow-robotwin-results]: https://github.com/sudomarcma/jepa-flow-robotwin/blob/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/benchmarks/leaderboard.json
+[jepa-flow-robotwin-stress]: https://github.com/sudomarcma/jepa-flow-robotwin/blob/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/benchmarks/02_zero_shot_stress_tests/stress_metrics.json
+[jepa-flow-robotwin-image]: https://raw.githubusercontent.com/sudomarcma/jepa-flow-robotwin/cf2973dfb1e3b075429ddf81bb0eb7fa8df7777d/assets/stress2_counterfactual_place_empty_cup.gif
+[solved-jepa-robotics]: https://github.com/primorLee/solved-jepa-robotics
+[solved-jepa-robotics-stars]: https://img.shields.io/github/stars/primorLee/solved-jepa-robotics.svg?style=social
+[solved-jepa-robotics-readme]: https://github.com/primorLee/solved-jepa-robotics/blob/30bd27373eab9c6d3617642316d3daea8bcd7ede/README.md
+[solved-jepa-robotics-results]: https://github.com/primorLee/solved-jepa-robotics/blob/30bd27373eab9c6d3617642316d3daea8bcd7ede/results/benchmarks.md
+[solved-jepa-robotics-policy]: https://github.com/primorLee/solved-jepa-robotics/blob/30bd27373eab9c6d3617642316d3daea8bcd7ede/solved_jepa/unified_cnn_jepa.py
+[solved-jepa-robotics-image]: https://raw.githubusercontent.com/primorLee/solved-jepa-robotics/30bd27373eab9c6d3617642316d3daea8bcd7ede/assets/teaser.jpg
+[sun-jepa-reappear]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear
+[sun-jepa-reappear-stars]: https://img.shields.io/github/stars/Spirtxiaoqi7/Sun-JEPA-Reappear.svg?style=social
+[sun-jepa-reappear-readme]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear/blob/4a5eace056c10ece9661bb9c00be86fdd5d5b7a5/README.md
+[sun-jepa-reappear-results]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear/blob/4a5eace056c10ece9661bb9c00be86fdd5d5b7a5/docs/summary.csv
+[sun-jepa-reappear-methods]: https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear/blob/4a5eace056c10ece9661bb9c00be86fdd5d5b7a5/docs/methods.md
+[jepa-independent-verification]: https://github.com/hallo-me/jepa-independent-verification
+[jepa-independent-verification-stars]: https://img.shields.io/github/stars/hallo-me/jepa-independent-verification.svg?style=social
+[jepa-independent-verification-readme]: https://github.com/hallo-me/jepa-independent-verification/blob/52ae96e7101238f5210aa7ddf68191a390a4723f/README.md
+[jepa-independent-verification-results]: https://github.com/hallo-me/jepa-independent-verification/blob/52ae96e7101238f5210aa7ddf68191a390a4723f/results/episodes.csv
+[jepa-independent-verification-audit]: https://github.com/hallo-me/jepa-independent-verification/blob/52ae96e7101238f5210aa7ddf68191a390a4723f/source_audit.md
+[jepa-p-sadl]: https://github.com/stepupgaming/jepa-p-sadl
+[jepa-p-sadl-stars]: https://img.shields.io/github/stars/stepupgaming/jepa-p-sadl.svg?style=social
+[jepa-p-sadl-readme]: https://github.com/stepupgaming/jepa-p-sadl/blob/3c221ef8e785cd76998ddb0fe9f7fbbdf238e461/README.md
+[jepa-p-sadl-results]: https://github.com/stepupgaming/jepa-p-sadl/blob/3c221ef8e785cd76998ddb0fe9f7fbbdf238e461/results_intact_cloth.json
+[jepa-p-sadl-alignment]: https://github.com/stepupgaming/jepa-p-sadl/blob/3c221ef8e785cd76998ddb0fe9f7fbbdf238e461/jepa_core/platonic_intact.py
+[has-jepa-been-solved]: https://github.com/alexisdpc/jepa
+[has-jepa-been-solved-stars]: https://img.shields.io/github/stars/alexisdpc/jepa.svg?style=social
+[has-jepa-been-solved-readme]: https://github.com/alexisdpc/jepa/blob/03b448aa04ea6dc670c68c9f77f6c0f128b8efed/README.md
+[has-jepa-been-solved-notes]: https://github.com/alexisdpc/jepa/blob/03b448aa04ea6dc670c68c9f77f6c0f128b8efed/technical.html
+[has-jepa-been-solved-site]: https://alexisdpc.github.io/jepa/
+[jepa-solved-tracker]: https://jepasolved.com/
+[sun-github]: https://github.com/DavidSunok
+[lab-github]: https://github.com/zju3dv
+[sun-arxiv]: https://arxiv.org/search/?query=Junhan+Sun&searchtype=author&order=-announced_date_first
+[sun-weights]: https://huggingface.co/DavidSunok
+[sadl-dec-update]: https://github.com/zju3dv/SADL/commit/dc19e23622091251d84ce31cf69b6f8c9e5c493c
+[centered-libero]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/01_libero_40/v0_20shot_closedloop.json
+[centered-reversal]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/02_unseen_language/bidirectional_zero_wlex_3d.json
+[centered-readme]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/README.md
+[centered-gif]: https://raw.githubusercontent.com/vanwayplus/open_solved_jepa/83d3af6bd679f65f5573591074dbd1e550533523/assets/07_emergent_reversal_zero_wlex.gif
+[jepa-robot]: https://github.com/WPR001/jepa_robotic_public
+[jepa-robot-stars]: https://img.shields.io/github/stars/WPR001/jepa_robotic_public.svg?style=social
+[jepa-robot-readme]: https://github.com/WPR001/jepa_robotic_public/blob/7c0277e37e157dbda5bcf1358e89f182b188ea37/README.md
+[jepa-robot-libero]: https://github.com/WPR001/jepa_robotic_public/blob/7c0277e37e157dbda5bcf1358e89f182b188ea37/results/libero_32gpu_dual_branch/libero_2000ep_eval_report.md
+[jepa-robot-robodojo]: https://github.com/WPR001/jepa_robotic_public/blob/7c0277e37e157dbda5bcf1358e89f182b188ea37/results/scaling_v1_vitb16_64gpu/robodojo_eval_50x2/robodojo_summary.json
+[jepa-robot-image]: https://raw.githubusercontent.com/WPR001/jepa_robotic_public/7c0277e37e157dbda5bcf1358e89f182b188ea37/results/figures/libero_32gpu_2000ep_sr.png
+[omni-jepa]: https://github.com/172412593/omni-jepa
+[omni-jepa-stars]: https://img.shields.io/github/stars/172412593/omni-jepa.svg?style=social
+[omni-jepa-readme]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/README.md
+[omni-jepa-benchmarks]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/docs/BENCHMARKS.md
+[omni-jepa-image]: https://raw.githubusercontent.com/172412593/omni-jepa/49eb4fdbb6e72186d196cee503b2b643e8346fd4/assets/fig_v3_per_task_detail.png
